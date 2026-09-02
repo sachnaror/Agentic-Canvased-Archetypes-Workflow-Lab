@@ -1,0 +1,55 @@
+{
+  "id": "python_dependency_remediation",
+  "name": "Python Dependency Vulnerability Remediation",
+  "description": "Phase 1 workflow for dependency vulnerability remediation in one controlled Python/FastAPI repository.",
+  "stages": [
+    {
+      "id": "scan_repository",
+      "name": "Scan Repository",
+      "description": "Scan dependency manifests and identify known vulnerable packages.",
+      "agent": "Scan Agent"
+    },
+    {
+      "id": "classify_issues",
+      "name": "Classify Issues",
+      "description": "Classify dependency vulnerabilities by severity and remediation archetype.",
+      "agent": "Classification Agent"
+    },
+    {
+      "id": "recommend_upgrades",
+      "name": "Recommend Safe Upgrades",
+      "description": "Recommend safe target versions for vulnerable dependencies.",
+      "agent": "Upgrade Recommendation Agent"
+    },
+    {
+      "id": "apply_dependency_changes",
+      "name": "Apply Dependency Changes",
+      "description": "Apply dependency version changes to the repository manifest.",
+      "agent": "Dependency Update Agent"
+    },
+    {
+      "id": "run_tests",
+      "name": "Run Tests",
+      "description": "Run the Python test suite after dependency changes.",
+      "agent": "Test Agent"
+    },
+    {
+      "id": "security_rescan",
+      "name": "Security Rescan",
+      "description": "Rescan dependencies and compare vulnerability counts after remediation.",
+      "agent": "Rescan Agent"
+    },
+    {
+      "id": "human_approval",
+      "name": "Human Approval",
+      "description": "Pause for a human decision before pull request creation.",
+      "agent": "Approval Agent"
+    },
+    {
+      "id": "create_pull_request",
+      "name": "Create Pull Request",
+      "description": "Create a GitHub pull request or a clearly marked simulated PR.",
+      "agent": "PR Agent"
+    }
+  ]
+}

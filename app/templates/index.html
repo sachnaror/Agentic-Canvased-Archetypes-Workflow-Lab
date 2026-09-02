@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Command Center</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Phase 1 POC</p>
+          <h1>Python Security Remediation</h1>
+        </div>
+        <div class="actions">
+          <button id="startBtn">Start Workflow</button>
+          <button id="failBtn" class="secondary">Start Failure Demo</button>
+        </div>
+      </header>
+
+      <section class="summary">
+        <div>
+          <span>Status</span>
+          <strong id="runStatus">No run yet</strong>
+        </div>
+        <div>
+          <span>Current Stage</span>
+          <strong id="currentStage">-</strong>
+        </div>
+        <div>
+          <span>Progress</span>
+          <strong id="progressLabel">0%</strong>
+        </div>
+        <div>
+          <span>Vulnerabilities</span>
+          <strong id="vulnCounts">-</strong>
+        </div>
+      </section>
+
+      <div class="progress"><div id="progressBar"></div></div>
+
+      <section class="workspace">
+        <aside class="canvas" aria-label="Workflow stages">
+          <div id="stages"></div>
+        </aside>
+        <section class="details" aria-label="Stage details">
+          <div id="detailsEmpty" class="empty">Start a workflow, then select a stage to inspect its agent output.</div>
+          <div id="details" hidden>
+            <div class="detailsHead">
+              <div>
+                <p id="detailAgent" class="eyebrow"></p>
+                <h2 id="detailName"></h2>
+              </div>
+              <span id="detailStatus" class="pill"></span>
+            </div>
+            <p id="detailDescription"></p>
+            <dl id="detailMeta"></dl>
+            <div id="approvalBox" class="approval" hidden>
+              <h3>Human approval required</h3>
+              <textarea id="approvalComment" placeholder="Optional approval note"></textarea>
+              <div class="actions">
+                <button id="approveBtn">Approve and Create PR</button>
+                <button id="rejectBtn" class="danger">Reject</button>
+              </div>
+            </div>
+            <h3>Events</h3>
+            <ul id="eventList" class="events"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
