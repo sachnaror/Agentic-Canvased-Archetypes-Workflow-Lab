@@ -12,12 +12,21 @@ from app.scanners.dependency import DependencyScanner
 
 ROOT = Path(__file__).resolve().parents[1]
 
+VULNERABLE_DEMO_REQUIREMENTS = """\
+# Controlled vulnerable dependency pins for the Phase 1 demo workflow.
+# This file is intentionally scanned and rewritten by the command center.
+requests==2.20.0
+urllib3==1.24.1
+idna==2.7
+certifi==2018.11.29
+"""
+
 
 def make_settings(tmp_path: Path) -> Settings:
     repo = tmp_path / "repo"
     repo.mkdir()
     shutil.copy(ROOT / "requirements.txt", repo / "requirements.txt")
-    shutil.copy(ROOT / "demo-requirements.txt", repo / "demo-requirements.txt")
+    (repo / "demo-requirements.txt").write_text(VULNERABLE_DEMO_REQUIREMENTS)
     (repo / "config").mkdir()
     shutil.copy(ROOT / "config" / "workflow.python-dependency-remediation.json", repo / "config" / "workflow.python-dependency-remediation.json")
     shutil.copy(ROOT / "config" / "vulnerability_catalog.json", repo / "config" / "vulnerability_catalog.json")

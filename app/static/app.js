@@ -52,6 +52,9 @@ async function approve(approved) {
 function render(run) {
   document.getElementById("runStatus").textContent = readable(run.status);
   const current = run.tasks.find(task => task.stage_id === run.current_stage_id);
+  if (run.status === "waiting_for_approval") {
+    selectedStageId = "human_approval";
+  }
   document.getElementById("currentStage").textContent = current?.name || "-";
   const completed = run.tasks.filter(task => task.status === "completed").length;
   const progress = Math.round((completed / run.tasks.length) * 100);
@@ -115,7 +118,7 @@ function renderDetails(run) {
   `).join("");
 
   const approvalBox = document.getElementById("approvalBox");
-  approvalBox.hidden = !(task.stage_id === "human_approval" && task.status === "waiting_for_approval");
+  approvalBox.hidden = !(run.status === "waiting_for_approval" && task.stage_id === "human_approval");
 }
 
 function readable(value) {
